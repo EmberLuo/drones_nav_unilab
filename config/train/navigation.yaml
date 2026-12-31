@@ -1,0 +1,18 @@
+algorithm:
+  clip_param: 0.1
+  entropy_coef: 0.001
+  use_clipped_value_loss: false
+  gamma: 0.99
+  lam: 0.95
+  learning_rate: 0.0001
+  max_grad_norm: 1.0
+  log_ratio_clip: 10.0
+  action_eps: 0.0001
+  skip_nonfinite_update: true
+  num_learning_epochs: 4
+  num_mini_batches: 8
+  hover_init: true
+runner:
+  max_iterations: 600
+  num_steps_per_env: 32
+  save_interval: 10

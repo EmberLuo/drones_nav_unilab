@@ -1,0 +1,20 @@
+<mujoco model="drone_ex1">
+  <worldbody>
+    <body name="drone" pos="0 0 1">
+      <freejoint/>
+      <inertial pos="0 0 0" mass="0.3" diaginertia="0.00056 0.00056 0.00086"/>
+      <geom type="box" size="0.08 0.08 0.02"/>
+      <site name="fr" pos="0.08 -0.08 0"/>
+      <site name="br" pos="-0.08 -0.08 0"/>
+      <site name="bl" pos="-0.08 0.08 0"/>
+      <site name="fl" pos="0.08 0.08 0"/>
+    </body>
+  </worldbody>
+  <!-- Inputs in N. Signed yaw gear is km/kf from drone_ex1. -->
+  <actuator>
+    <motor name="m0" site="fr" gear="0 0 1 0 0 -0.025126582278"/>
+    <motor name="m1" site="br" gear="0 0 1 0 0 0.025126582278"/>
+    <motor name="m2" site="bl" gear="0 0 1 0 0 -0.025126582278"/>
+    <motor name="m3" site="fl" gear="0 0 1 0 0 0.025126582278"/>
+  </actuator>
+</mujoco>

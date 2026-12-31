@@ -1,0 +1,14 @@
+# Python 3.11. Install the appropriate PyTorch build first (see README).
+torch==2.10.0
+tensordict==0.10.0
+packaging==25.0
+numpy==2.3.5
+PyYAML==6.0.3
+einops==0.8.2
+trimesh==5.2.6
+scipy==1.17.0
+warp-lang==1.20.1
+tensorboard==2.20.0
+unisim-core==2.13.0
+mujoco==4.2.0
+unilab[mujoco] @ git+https://github.com/Motphys/UniLab.git@dc9848e66dd63c8c56262832e3b969152da8d778

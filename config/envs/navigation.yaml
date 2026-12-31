@@ -1,0 +1,123 @@
+env_cfg:
+  control_mode: velocity
+  sim:
+    dt: 0.002
+    substeps: 1
+    constraint_solver: newton
+    enable_collision: false
+    enable_joint_limit: false
+  episode:
+    length_s: 35.2
+    at_target_threshold: 0.5
+  init_state:
+    base_pos:
+    - -15.5
+    - 0.0
+    - 1.0
+    base_quat:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  termination:
+    roll_deg: 80
+    pitch_deg: 80
+    attitude_as_crash: true
+    rel_z_high_as_crash: true
+    ang_vel_term_enable: false
+    min_height: 0.2
+    max_rel_x: 60.0
+    max_rel_y: 60.0
+    max_rel_z: 4.5
+    world_boundary:
+      enable: true
+      x_min: -19.0
+      x_max: 19.0
+      y_min: -19.0
+      y_max: 19.0
+      z_max: 4.2
+  action:
+    clip_actions: 1.0
+    control_hz: 50.0
+    hold_steps: 10
+    simulate_action_latency: false
+    twr_max: 2.0
+    calibrate_hover: true
+    body_rate_feedback: true
+    pid:
+      roll:
+        p: 0.1
+        i: 0.05
+        d: 0.0001
+      pitch:
+        p: 0.1
+        i: 0.05
+        d: 0.0001
+      yaw:
+        p: 0.1
+        i: 0.05
+        d: 0.0001
+  obstacles:
+    static:
+      terrain_seed: 0
+      route_margin: 0.2
+      collision:
+        drone_radius: 0.2
+  lidar:
+    type: procedural_360
+    num_rays: 20000
+    horizontal_fov_deg: 360.0
+    vertical_fov_deg_min: -7.0
+    vertical_fov_deg_max: 52.0
+    range: 40.0
+    max_range: 45.0
+    update_frequency_hz: 10.0
+    sensor_translation:
+    - 0.0
+    - 0.0
+    - 0.05
+    ground_half_extent: 96.0
+    visualize: true
+    vis_stride: 2
+    max_points: 200
+    point_radius: 0.015
+  lidar_representation:
+    sector_az_bins: 80
+    sector_el_bins: 40
+    env_chunk_size: 32
+    history_hz: 10.0
+    history_k: 5
+    distance_cap_m: 10.0
+    unknown_base: 20.0
+    no_hit_threshold: 999.0
+  observation:
+    normalization:
+      state_xy_norm: 45.0
+      state_z_norm: 4.5
+      state_vel_scale: 0.1
+    scale_lidar: true
+  reward:
+    height_range:
+    - 0.5
+    - 3.5
+    clearance_m: 0.45
+    response_s: 0.15
+    braking_accel: 4.0
+    closing_cost: 4.0
+    v_max: 4.0
+    reward_scales:
+      target_progress: 2.0
+      target_reached: 20.0
+      angular: -0.05
+      smooth: -0.05
+      safety: 1.0
+      vel: 0.1
+      height_penalty: -6.0
+      crash: -15.0
+      thrust: -0.05
+    discrete_terms:
+    - target_progress
+    - target_reached
+    - crash
+  command:
+    num_commands: 3
